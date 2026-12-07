@@ -1,0 +1,10 @@
+# Use the following command to regenerate the Python modules
+# flatpak-pip-generator --yaml -r requirements.txt --runtime=org.gnome.Sdk//51 --ignore-installed=pygments
+
+docutils
+m2r2<1
+docutils-tinyhtmlwriter
+docutils-html5-writer
+jsonpath-ng
+pygments
+importlib-metadata
