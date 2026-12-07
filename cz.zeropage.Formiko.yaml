@@ -1,6 +1,6 @@
 app-id: cz.zeropage.Formiko
 runtime: org.gnome.Platform
-runtime-version: '49'
+runtime-version: '51'
 sdk: org.gnome.Sdk
 command: formiko
 rename-icon: formiko
@@ -19,16 +19,8 @@ finish-args:
   - --filesystem=xdg-run/gvfsd
   - --talk-name=org.gtk.vfs.*
 cleanup:
-  - /include
-  - /lib/pkgconfig
-  - /share/pkgconfig
-  - /share/aclocal
-  - /man
+  - /share/doc
   - /share/man
-  - /share/gtk-doc
-  - /share/vala
-  - '*.la'
-  - '*.a'
 modules:
   - python3-requirements.yaml
   - name: formiko
