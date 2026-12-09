@@ -22,6 +22,26 @@ cleanup:
   - /share/doc
   - /share/man
 modules:
+  # WebKit (Skia) in GNOME 51 hangs in an endless loop in the web process
+  # when fontconfig finds a WOFF/WOFF2 font without a family name (e.g.
+  # Debian's fonts-font-awesome-legacy). Hide such fonts from the app.
+  - name: fontconfig-reject-woff
+    buildsystem: simple
+    build-commands:
+      - install -Dm644 local.conf ${FLATPAK_DEST}/etc/fonts/local.conf
+    sources:
+      - type: inline
+        dest-filename: local.conf
+        contents: |
+          <?xml version="1.0"?>
+          <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
+          <fontconfig>
+            <selectfont>
+              <rejectfont>
+                <glob>*.woff*</glob>
+              </rejectfont>
+            </selectfont>
+          </fontconfig>
   - python3-requirements.yaml
   - name: formiko
     buildsystem: simple
