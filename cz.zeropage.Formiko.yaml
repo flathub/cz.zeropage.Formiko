@@ -42,6 +42,54 @@ modules:
               </rejectfont>
             </selectfont>
           </fontconfig>
+  # Formiko uses named symbolic icons, but GTK does not fall back to Adwaita
+  # when the user's icon theme (e.g. Breeze on KDE) lacks them. Ship them in
+  # hicolor, which is always the last theme searched. The Adwaita icons are
+  # copied from the runtime, the other three do not exist in Adwaita.
+  - name: formiko-symbolic-icons
+    buildsystem: simple
+    build-commands:
+      - |
+        set -e
+        dst=${FLATPAK_DEST}/share/icons/hicolor/scalable/actions
+        adw=/usr/share/icons/Adwaita/symbolic
+        install -d "$dst"
+        for n in format-indent-less format-indent-more format-text-bold \
+                 format-text-italic format-text-strikethrough insert-link \
+                 sidebar-show tab-new view-dual view-list-bullet \
+                 view-list-ordered; do
+          install -Dm644 "$adw/actions/$n-symbolic.svg" "$dst/$n-symbolic.svg"
+        done
+        install -Dm644 "$adw/legacy/text-editor-symbolic.svg" \
+          "$dst/text-editor-symbolic.svg"
+        install -Dm644 format-text-*-symbolic.svg "$dst/"
+    sources:
+      - type: inline
+        dest-filename: format-text-blockquote-symbolic.svg
+        contents: |
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+            <rect fill="#2e3436" x="1" y="2" width="2" height="12"/>
+            <rect fill="#2e3436" x="5" y="3" width="10" height="2"/>
+            <rect fill="#2e3436" x="5" y="7" width="10" height="2"/>
+            <rect fill="#2e3436" x="5" y="11" width="6" height="2"/>
+          </svg>
+      - type: inline
+        dest-filename: format-text-code-symbolic.svg
+        contents: |
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+            <path fill="#2e3436" d="M5 3.5 6.4 4.9 3.3 8 6.4 11.1 5 12.5.5 8Z"/>
+            <path fill="#2e3436" d="M11 3.5 9.6 4.9 12.7 8 9.6 11.1 11 12.5 15.5 8Z"/>
+          </svg>
+      - type: inline
+        dest-filename: format-text-larger-symbolic.svg
+        contents: |
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+            <rect fill="#2e3436" x="1" y="3" width="2" height="10"/>
+            <rect fill="#2e3436" x="6" y="3" width="2" height="10"/>
+            <rect fill="#2e3436" x="1" y="7" width="7" height="2"/>
+            <path fill="#2e3436" d="M12.5 3 15.5 7.5H9.5Z"/>
+            <path fill="#2e3436" d="M9.5 8.5H15.5L12.5 13Z"/>
+          </svg>
   - python3-requirements.yaml
   - name: formiko
     buildsystem: simple
