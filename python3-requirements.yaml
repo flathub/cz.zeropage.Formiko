@@ -73,6 +73,15 @@ modules:
       - type: file
         url: https://files.pythonhosted.org/packages/4e/07/f775b290a5708098c6555454b3a2525b6836c566866879c073efb52d4af5/jsonpath_ng-1.17.0-py3-none-any.whl
         sha256: 5a44c1d0a02d3f83228256a4a87fcab017f843bf3e0c091a5bb0054fa89431db
+  - name: python3-editorconfig
+    buildsystem: simple
+    build-commands:
+      - pip3 install --verbose --exists-action=i --no-index --find-links="file://${PWD}"
+        --prefix=${FLATPAK_DEST} "editorconfig" --no-build-isolation
+    sources:
+      - type: file
+        url: https://files.pythonhosted.org/packages/96/fd/a40c621ff207f3ce8e484aa0fc8ba4eb6e3ecf52e15b42ba764b457a9550/editorconfig-0.17.1-py3-none-any.whl
+        sha256: 1eda9c2c0db8c16dbd50111b710572a5e6de934e39772de1959d41f64fc17c82
   - name: python3-pygments
     buildsystem: simple
     build-commands:

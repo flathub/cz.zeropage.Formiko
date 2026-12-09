@@ -6,5 +6,6 @@ m2r2<1
 docutils-tinyhtmlwriter
 docutils-html5-writer
 jsonpath-ng
+editorconfig
 pygments
 importlib-metadata
